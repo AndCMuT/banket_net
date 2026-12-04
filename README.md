@@ -13,19 +13,22 @@ git clone <url репозитория>
 cd banket_net
 
 ### Linux
-- python -m venv .venv
-- source .venv/bin/activate
-- pip install requirements.txt
-- python manage.py migrate
-- python manage.py runserver
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
 
 ### Windows
-`py -m venv .venv
+```PowerShell
+py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
-`
+```
 
 ### Доступ к приложению
 Главная страница localhost:8000
