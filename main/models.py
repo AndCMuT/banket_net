@@ -1,3 +1,57 @@
 from django.db import models
+from django.contrib.auth.models import AbstractUser
 
-# Create your models here.
+class User(AbstractUser):
+    full_name = models.CharField(max_length=150)
+    phone = models.CharField(max_length=20)
+    
+
+class Hall(models.Model):
+    name = models.CharField(max_length=100)
+    category = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.name
+
+class Booking(models.Model):
+    
+    PAYMENT_METHOD_CHOICES = [
+        ('card', 'Банковская карта'),
+        ('cash', 'Наличные'),
+    ]
+
+    STATUS_CHOICES = [
+        ('new', 'Новая'),
+        ('planed','Банкет назначен'),
+        ('completed','Банкет завершён'),
+    ]
+
+    user = models.ForeignKey(
+        User, on_delete=models.CASCADE
+    )
+    hall = models.ForeignKey(
+        Hall, on_delete=models.PROTECT
+    )
+
+    date = models.DateField()
+
+    payment_method = models.CharField(
+        choices=PAYMENT_METHOD_CHOICES,
+        max_length=20,
+        default='card',
+    )
+
+    status = models.CharField(
+        choices=STATUS_CHOICES,
+        max_length=20,
+        default='new'
+    )
+
+    review = models.TextField(
+        max_length=300,
+        blank=True
+    )
+
+    def __str__(self):
+        return f'Заявка №{self.id}'
+    

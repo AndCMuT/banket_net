@@ -8,9 +8,11 @@
 - Bootstrap 5
 
 ## Установка 
-
+Клонировать репозиторий
+```bash
 git clone <url репозитория>
 cd banket_net
+```
 
 ### Linux
 ```bash
@@ -31,5 +33,5 @@ python manage.py runserver
 ```
 
 ### Доступ к приложению
-Главная страница localhost:8000
-Панель администратора localhost:8000/admin
+- Главная страница localhost:8000
+- Панель администратора localhost:8000/admin
