@@ -33,7 +33,9 @@ class Booking(models.Model):
         Hall, on_delete=models.PROTECT
     )
 
-    date = models.DateField()
+    date = models.DateField(
+        verbose_name='Дата бронирования'
+    )
 
     payment_method = models.CharField(
         choices=PAYMENT_METHOD_CHOICES,
@@ -52,6 +54,11 @@ class Booking(models.Model):
         blank=True
     )
 
+    class Meta:
+        verbose_name = 'Заявка'
+        verbose_name_plural = 'Заявки'
+
     def __str__(self):
-        return f'Заявка №{self.id}'
+        return f'Заявка №{self.pk}'
+
     
