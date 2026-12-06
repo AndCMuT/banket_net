@@ -7,8 +7,18 @@ class User(AbstractUser):
     
 
 class Hall(models.Model):
+    CATEGORY_HALL = [
+        ('hall', 'зал'),
+        ('restaurant', 'ресторан'),
+        ('summer patio', 'летняя веранда'),
+        ('closed patio', 'закрытая веранда'),
+    ]
+
     name = models.CharField(max_length=100)
-    category = models.CharField(max_length=100)
+    category = models.CharField(
+        max_length=100,
+        choices=CATEGORY_HALL,
+    )
 
     def __str__(self):
         return self.name
