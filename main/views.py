@@ -1,8 +1,10 @@
 from django.shortcuts import render, redirect
 from .models import Hall
 from .forms import RegisterForm
+from django.contrib.auth.decorators import login_required
 
-# Create your views here.
+
+@login_required
 def index(request):
     halls = Hall.objects.all()
 
@@ -18,7 +20,7 @@ def register(request):
 
         if form.is_valid():
             form.save()
-            return redirect('index')
+            return redirect('login')
 
     else:
         form = RegisterForm()
