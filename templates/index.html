@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>БанкетамНет</h1>
+    <p>Добро пожаловать!</p>
+    <a href="register">Зарегистрироваться</a>
+
+    <h2>Банкетные залы</h2>
+    {% for hall in halls %}
+    <p>{{ hall.name}} - {{ hall.get_category_display }}</p>
+    {% endfor %}
+</body>
+</html>
