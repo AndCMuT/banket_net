@@ -26,3 +26,9 @@ class BookingForm(forms.ModelForm):
         widgets = {
             'date': forms.DateInput(attrs={'type': 'date'}),
         }
+
+class ReviewForm(forms.ModelForm):
+    review = forms.CharField(widget=forms.Textarea)
+    class Meta:
+        model = Booking
+        fields = ('review',)

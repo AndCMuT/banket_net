@@ -23,6 +23,11 @@
             <p>Оплата: {{ booking.get_payment_method_display }}</p>
             <p>статус: {{ booking.get_status_display }}</p>
         </div>
+        {% if booking.review %}
+            <p>Отзыв: {{ booking.review }}</p>
+        {% elif booking.status == "completed" %}
+            <a href="{% url "add_review" booking.pk %}">Оставить отзыв</a>
+        {% endif %}
     {% empty %}
         <p>У Вас пока нет заявок.</p>
     {% endfor %}
