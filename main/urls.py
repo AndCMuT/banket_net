@@ -7,4 +7,6 @@ urlpatterns = [
     path("register/", views.register, name="register"),
     path("login/", LoginView.as_view(template_name="login.html"), name="login"),
     path("logout/", LogoutView.as_view(), name="logout"),
+    path('cabinet/', views.cabinet, name='cabinet'),
+    path("create/booking/", views.create_booking, name="create_booking"),
 ]

@@ -2,7 +2,10 @@ from django.db import models
 from django.contrib.auth.models import AbstractUser
 
 class User(AbstractUser):
-    full_name = models.CharField(max_length=150)
+    full_name = models.CharField(
+        max_length=150,
+        verbose_name="Полное имя"
+        )
     phone = models.CharField(max_length=20)
     
 
@@ -40,7 +43,8 @@ class Booking(models.Model):
         User, on_delete=models.CASCADE
     )
     hall = models.ForeignKey(
-        Hall, on_delete=models.PROTECT
+        Hall, on_delete=models.PROTECT,
+        verbose_name="Банкетный зал"
     )
 
     date = models.DateField(

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Личный кабинет</h1>
+    <p>Добро пожаловать, {{ user.full_name }}</p>
+    <form action="{% url "logout" %}" method="post">
+        {% csrf_token %}
+        <button type="submit">Выйти</button>
+    </form>
+
+    <h2>Мои заявки</h2>
+    <a href="{% url "create_booking" %}">Создать заявку</a>
+    {% for booking in bookings %}
+        <div>
+            <h3>Заявка №{{ booking.pk }}</h3>
+            <p>Помещение: {{ booking.hall.name }}</p>
+            <p>Дата: {{ booking.date }}</p>
+            <p>Оплата: {{ booking.get_payment_method_display }}</p>
+            <p>статус: {{ booking.get_status_display }}</p>
+        </div>
+    {% empty %}
+        <p>У Вас пока нет заявок.</p>
+    {% endfor %}
+
+</body>
+</html>

@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
-from .models import User
+from .models import User, Booking
 
 
 class RegisterForm(UserCreationForm):
@@ -16,3 +16,13 @@ class RegisterForm(UserCreationForm):
             'password1',
             'password2',
         )
+
+class BookingForm(forms.ModelForm):
+    
+    class Meta:
+        model = Booking
+        fields = ("hall", "date", "payment_method")
+
+        widgets = {
+            'date': forms.DateInput(attrs={'type': 'date'}),
+        }
