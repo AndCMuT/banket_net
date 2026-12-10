@@ -7,7 +7,7 @@ class User(AbstractUser):
         verbose_name="Полное имя"
         )
     phone = models.CharField(max_length=20)
-    
+        
 
 class Hall(models.Model):
     CATEGORY_HALL = [

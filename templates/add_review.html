@@ -1,17 +1,17 @@
 {% extends "base.html" %}
-
+{% load crispy_forms_tags %}
 {% block title %}
     Оставить отзыв
 {% endblock title %}
 
 {% block content %}
-    <h1>Оставьте отзыв</h1>
-
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-
-        <button type="submit">Отправить</button>
-    </form>
-    <a href="{% url "cabinet" %}">Назад</a>
+    <div class="form-container">
+        <h1 class='text-center mb-4'>Оставьте отзыв</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form|crispy }}
+            <button type="submit" class="btn btn-primary w-100 mb-3">Отправить</button>
+        </form>
+        <a href="{% url "cabinet" %}" class="btn btn-secondary w-100">Назад</a>
+    </div>
 {% endblock content %}
