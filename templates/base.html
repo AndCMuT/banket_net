@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="{% static "images/icon2.svg" %}" type="image/svg+xml">
     <link rel="stylesheet" href="{% static "css/bootstrap.min.css" %}">
     <link rel="stylesheet" href="{% static "css/style.css" %}">
     <title>
@@ -12,11 +13,16 @@
         {% endblock title %}
     </title>
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
     <header class='border-bottom py-3'>
         <div class="container d-flex justify-content-between
                     align-items-center flex-wrap gap-3">
-            <a href="{% url "index" %}">
+            <a href="{% url "index" %}" class="logo d-flex align-items-center gap-2">
+                <img src="{% static "images/icon2.svg" %}" 
+                alt="logo" 
+                weight="40"
+                height="40"
+                >
                 БанкетамНет
             </a>
             <nav class="d-flex align-items-center gap-3">
@@ -33,11 +39,22 @@
             </nav>
         </div>
     </header>
-    <main class='container py-4'>
+    <main class='container py-4 flex-grow-1'>
         {% block content %}
 
         {% endblock content %}
     </main>
+    <footer class="py-3">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap">
+            <span>
+                ©БанкетамНет
+            </span>
+            <div class="d-flex align-items-center justify-content-between gap-3">
+                <a href="#"><img src="{% static "images/vk.png" %}" alt="vk"></a>
+                <img src="{% static "images/ok.png" %}" alt="ok">
+            </div>
+        </div>
+    </footer>
     <script src="{% static "js/bootstrap.bundle.min.js" %}"></script>
 </body>
 </html>

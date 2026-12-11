@@ -4,7 +4,6 @@ from .forms import RegisterForm, BookingForm, ReviewForm
 from django.contrib.auth.decorators import login_required
 
 
-@login_required
 def index(request):
     halls = Hall.objects.all()
 

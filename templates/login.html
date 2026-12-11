@@ -10,9 +10,9 @@
         <form method="post">
             {% csrf_token %}
             {{ form|crispy }}
-            <button type="submit" class='btn btn-primary'>Войти</button>
+            <button type="submit" class='btn btn-primary w-100 mb-2'>Войти</button>
         </form>
-        <a href="{% url "register" %}">Регистрация</a>
+        <a href="{% url "register" %}" class="btn btn-success w-100">Регистрация</a>
     </div>
 
 {% endblock content %}

@@ -1,4 +1,120 @@
+@font-face {
+    font-family: "Oswald";
+    src: url("../fonts/Oswald-VariableFont_wght.ttf");
+    font-weight: 400;
+    font-style: normal;
+}
+
+:root {
+    --gold: #DAA520;
+    --pink: #FFDAB9;
+    --cream: #FFFDD0;
+    --red: #DC143C;
+    --green: #006400;
+}
+
+body {
+    font-family: 'Oswald', sans-serif;
+    background-color: var(--cream);
+    font-size: 16px;
+    color: #000;
+}
+
+h1 {
+    font-size: 36px;
+    color: var(--red);
+}
+
+h2 {
+    font-size: 24px;
+    color: var(--gold);
+}
+
+h3 {
+    font-size: 18px;
+    color: var(--gold);
+}
+
 .form-container {
     max-width: 500px;
     margin: 0 auto;
+    padding: 24px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(218, 165, 32, 0.2);
+}
+
+.btn-primary {
+    --bs-btn-color: #000;
+    --bs-btn-bg: var(--gold);
+    --bs-btn-border-color: var(--gold);
+
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--green);
+    --bs-btn-hover-border: var(--green);
+
+    --bs-btn-active-bg: var(--green);
+    --bs-btn-active-border-color: var(--green);
+}
+
+header {
+    background-color: var(--pink);
+}
+
+header a {
+    color: var(--green);
+    text-decoration: none;
+
+    &:hover {
+        color: var(--red);
+    }
+}
+
+.carousel {
+    max-width: 800px;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.carousel-indicators {
+    list-style: none;
+}
+
+.carousel-item {
+    transition: transform 1s ease-in-out;
+}
+
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2 ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+main {
+    animation: fadeIn 0.3s ease;
+}
+
+footer {
+    background-color: var(--pink);
+    color: var(--green);
 }

@@ -5,29 +5,36 @@
 {% endblock title %}
 
 {% block content %}
-    <h1>Личный кабинет</h1>
-    <p>Добро пожаловать, {{ user.full_name }}</p>
-    <form action="{% url "logout" %}" method="post">
-        {% csrf_token %}
-        <button type="submit">Выйти</button>
-    </form>
-
-    <h2>Мои заявки</h2>
-    <a href="{% url "create_booking" %}">Создать заявку</a>
-    {% for booking in bookings %}
-        <div>
-            <h3>Заявка №{{ booking.pk }}</h3>
-            <p>Помещение: {{ booking.hall.name }}</p>
-            <p>Дата: {{ booking.date }}</p>
-            <p>Оплата: {{ booking.get_payment_method_display }}</p>
-            <p>статус: {{ booking.get_status_display }}</p>
+    <div class="text-center">
+        <h1>Личный кабинет</h1>
+        <p>Добро пожаловать, {{ user.full_name }}</p>
+        <div class="mb-4">
+            {% include "carousel.html" %}
         </div>
-        {% if booking.review %}
-            <p>Отзыв: {{ booking.review }}</p>
-        {% elif booking.status == "completed" %}
-            <a href="{% url "add_review" booking.pk %}">Оставить отзыв</a>
-        {% endif %}
-    {% empty %}
-        <p>У Вас пока нет заявок.</p>
-    {% endfor %}
+        <h2>Мои заявки</h2>
+        
+            <div class="row g-3">
+                {% for booking in bookings %}
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h3>Заявка №{{ booking.pk }}</h3>
+                                <p>Помещение: {{ booking.hall.name }}</p>
+                                <p>Дата: {{ booking.date }}</p>
+                                <p>Оплата: {{ booking.get_payment_method_display }}</p>
+                            {% if booking.review %}
+                                <p>Отзыв: {{ booking.review }}</p>
+                            {% elif booking.status == "completed" %}
+                                <a href="{% url "add_review" booking.pk %}">Оставить отзыв</a>
+                            {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p>У Вас пока нет заявок.</p>
+                {% endfor %}
+                
+            </div>
+            <a href="{% url "create_booking" %}" class="btn btn-primary mt-4 w-25">Забронировать</a>
+    </div>
 {% endblock content %}
