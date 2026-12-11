@@ -30,7 +30,7 @@
                     <a href="{% url "cabinet" %}">Личный кабинет</a>
                     <form action="{% url "logout" %}" method="post">
                         {% csrf_token %}
-                        <button type="submit">Выйти</button>
+                        <button type="submit" class="btn btn-secondary">Выйти</button>
                     </form>
                 {% else %}
                     <a href="{% url "login" %}">Войти</a>

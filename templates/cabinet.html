@@ -25,7 +25,7 @@
                             {% if booking.review %}
                                 <p>Отзыв: {{ booking.review }}</p>
                             {% elif booking.status == "completed" %}
-                                <a href="{% url "add_review" booking.pk %}">Оставить отзыв</a>
+                                <a href="{% url "add_review" booking.pk %}" class="btn btn-primary w-75">Оставить отзыв</a>
                             {% endif %}
                             </div>
                         </div>
